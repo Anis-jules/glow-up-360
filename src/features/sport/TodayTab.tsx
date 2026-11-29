@@ -23,6 +23,7 @@ import { AddExtraSheet } from './AddExtraSheet';
 import { ExerciseEditor } from './ExerciseEditor';
 import { ExerciseSheet } from './ExerciseSheet';
 import { FaceTrainingCard } from './FaceTrainingCard';
+import { GrowthCard } from './GrowthCard';
 import {
   describeExercise,
   ensureLog,
@@ -307,6 +308,8 @@ export function TodayTab({ today, onGoTo }: { today: DateKey; onGoTo: (t: SportT
           </div>
         </Card>
       )}
+
+      <GrowthCard today={today} />
 
       <FaceTrainingCard today={today} />
 

@@ -1,14 +1,16 @@
 // Programme initial de Glow Up 360°.
 // Les identifiants sont fixes : réinitialiser une rubrique retrouve les mêmes repères dans l'historique.
 
-import { todayKey } from './dates';
+import { addDays, startOfWeek, todayKey } from './dates';
 import { defaultProgram, LEMON_GINGER_NOTE, programPlan, programRecipes, programShopping, programSlots } from './programmeNutrition';
 import type {
   AppData,
   ChecklistItem,
   EnglishState,
   Exercise,
+  DateKey,
   FaceTraining,
+  SportGrowth,
   WeeklyCare,
   FaceState,
   FoodItem,
@@ -174,8 +176,52 @@ export function defaultFaceTraining(): FaceTraining {
   };
 }
 
+/** Lundi qui démarre le rythme : aujourd'hui si on est lundi, sinon le lundi suivant. */
+export function nextMonday(key: DateKey = todayKey()): DateKey {
+  const monday = startOfWeek(key);
+  return monday === key ? key : addDays(monday, 7);
+}
+
+/** Exercices ajoutés une semaine sur deux, en alternant les zones (jambes, gainage, haut du corps, cardio). */
+export function defaultGrowth(): SportGrowth {
+  return {
+    enabled: true,
+    startDate: nextMonday(),
+    baseCount: 0,
+    workoutId: 'w-upper',
+    queue: [
+      'Squats',
+      'Gainage latéral',
+      'Dips sur chaise',
+      'Fentes arrière',
+      'Mountain climbers',
+      'Pont fessier une jambe',
+      'Superman',
+      'Planche touché d’épaule',
+      'Squats sautés',
+      'Dead bug',
+      'Planche commando',
+      'Burpees',
+      'Chaise contre le mur',
+      'Y-T-W au sol',
+      'Squat bulgare',
+      'Relevés de jambes',
+      'Montées de genoux',
+      'Pompes lentes',
+      'Mollets sur une marche',
+      'Position banane',
+      'Pompes larges',
+      'Jumping jacks',
+      'Squats sumo',
+      'Russian twist',
+    ],
+    added: [],
+  };
+}
+
 export function defaultSport(): SportState {
   return {
+    growth: defaultGrowth(),
     faceTraining: defaultFaceTraining(),
     workouts: [
       {

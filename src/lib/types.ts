@@ -139,7 +139,26 @@ export interface FaceTraining {
   log: Record<DateKey, FaceSlot[]>;
 }
 
+/**
+ * Un nouvel exercice une semaine sur deux, qui s'ajoute à la séance et y reste (accumulation).
+ * Semaine 1 : ajout, semaine 2 : rien, semaine 3 : ajout… à partir de `startDate` (un lundi).
+ */
+export interface SportGrowth {
+  enabled: boolean;
+  /** Lundi de la première semaine d'ajout. */
+  startDate: DateKey;
+  /** Nombre d'exercices déjà ajoutés quand le rythme a (re)démarré. */
+  baseCount: number;
+  /** Séance qui reçoit les nouveaux exercices. */
+  workoutId: ID;
+  /** Prochains exercices, dans l'ordre (noms de la banque d'idées). */
+  queue: string[];
+  added: { exerciseId: ID; name: string; date: DateKey }[];
+}
+
 export interface SportState {
+  /** Un exercice de plus une semaine sur deux. */
+  growth: SportGrowth;
   /** Exercices du visage du matin et du soir. */
   faceTraining: FaceTraining;
   /** Bibliothèque de séances (programme initial + séances perso). */

@@ -2,6 +2,7 @@ import { Check as CloudCheck, Monitor, Moon, MoreHorizontal, Sun } from 'lucide-
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ReminderEngine } from '@/features/reminders/ReminderEngine';
+import { GrowthEngine } from '@/features/sport/GrowthEngine';
 import { AutoBackup } from '@/features/settings/AutoBackup';
 import { MOBILE_PRIMARY, NAV, REMINDERS_NAV, type NavItem } from '@/lib/nav';
 import { unlockAudio } from '@/lib/sound';
@@ -222,6 +223,7 @@ export function AppShell() {
     <div className="min-h-dvh lg:pl-64">
       <ThemeSync />
       <ReminderEngine />
+      <GrowthEngine />
       <AutoBackup />
       <SideNav />
       <main className="mx-auto w-full max-w-6xl px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-10 lg:pt-10 lg:pb-16">

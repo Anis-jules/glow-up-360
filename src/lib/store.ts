@@ -62,6 +62,9 @@ export function normalizeData(input: unknown): AppData {
   if ((raw.version ?? 1) < 6) migrateToV6(out);
   if ((raw.version ?? 1) < 7) migrateToV7(out);
   if (!Array.isArray(out.english?.words)) out.english = base.english;
+  out.sport.growth = { ...base.sport.growth, ...(out.sport.growth ?? {}) };
+  if (!Array.isArray(out.sport.growth.queue)) out.sport.growth.queue = base.sport.growth.queue;
+  if (!Array.isArray(out.sport.growth.added)) out.sport.growth.added = [];
   out.english = {
     ...base.english,
     ...out.english,
