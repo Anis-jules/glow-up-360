@@ -1,19 +1,18 @@
 import { Lightbulb, Plus, Repeat } from 'lucide-react';
-import { useState } from 'react';
-import { Button, Sheet, Toggle } from '@/components/ui';
+import { Button, Sheet } from '@/components/ui';
 import { toast } from '@/lib/feedback';
 import { getDayExercises } from '@/lib/progress';
 import { useData, useUpdate } from '@/lib/store';
 import type { DateKey, Exercise, Workout } from '@/lib/types';
 import { uid } from '@/lib/utils';
 import { IDEA_GROUPS } from './ideas';
-import { addExtra, describeExercise, ensureLog, extrasRef, newExercise } from './sportUtils';
+import { describeExercise, ensureLog, newExercise } from './sportUtils';
 
 const norm = (s: string) => s.trim().toLowerCase();
 
 /**
- * Ajouter un exercice à la séance du jour : un de mes exercices, une idée sans matériel, ou une création.
- * Par défaut l'ajout ne vaut que pour la journée ; l'interrupteur l'inscrit aussi dans la séance.
+ * Ajouter un exercice à ma liste : un de mes exercices, une idée sans matériel, ou une création.
+ * L'exercice rejoint la séance et y reste : les jours suivants, il est toujours dans la liste.
  */
 export function AddExtraSheet({
   open,
@@ -26,12 +25,11 @@ export function AddExtraSheet({
   onClose: () => void;
   today: DateKey;
   workout: Workout;
-  /** Ouvre l'éditeur sur l'exercice créé (ref = id de séance ou « extra:date »). */
+  /** Ouvre l'éditeur sur l'exercice créé (ref = id de la séance). */
   onEdit: (ref: string, exerciseId: string) => void;
 }) {
   const data = useData();
   const update = useUpdate();
-  const [permanent, setPermanent] = useState(false);
 
   const todayNames = new Set(getDayExercises(data.sport, today).map((e) => norm(e.name)));
   const library: Exercise[] = [];
@@ -52,37 +50,22 @@ export function AddExtraSheet({
 
   const add = (source: Exercise) => {
     update((d) => {
-      if (permanent) {
-        const w = d.sport.workouts.find((x) => x.id === workout.id);
-        w?.exercises.push({ ...source, id: uid('e'), optional: false });
-        if (d.sport.log[today]) ensureLog(d, today); // recalcule le nombre d'exercices du jour
-      } else {
-        addExtra(d, today, source);
-      }
+      const w = d.sport.workouts.find((x) => x.id === workout.id);
+      w?.exercises.push({ ...source, id: uid('e'), optional: false, progressive: false });
+      if (d.sport.log[today]) ensureLog(d, today); // recalcule le nombre d'exercices du jour
     });
-    toast(
-      permanent ? `« ${source.name} » ajouté à la séance « ${workout.title} »` : `« ${source.name} » ajouté à ta séance du jour`,
-      { tone: 'success' },
-    );
+    toast(`« ${source.name} » ajouté à ta liste : il y restera les jours suivants`, { tone: 'success' });
     onClose();
   };
 
   const create = () => {
-    const out: { ref: string; id: string | null } = { ref: '', id: null };
+    const ex = { ...newExercise(), name: 'Mon exercice', progressive: false };
     update((d) => {
-      if (permanent) {
-        const ex = newExercise();
-        d.sport.workouts.find((x) => x.id === workout.id)?.exercises.push(ex);
-        if (d.sport.log[today]) ensureLog(d, today);
-        out.ref = workout.id;
-        out.id = ex.id;
-      } else {
-        out.id = addExtra(d, today, { ...newExercise(), name: 'Mon exercice' });
-        out.ref = extrasRef(today);
-      }
+      d.sport.workouts.find((x) => x.id === workout.id)?.exercises.push(ex);
+      if (d.sport.log[today]) ensureLog(d, today);
     });
     onClose();
-    if (out.id) onEdit(out.ref, out.id);
+    onEdit(workout.id, ex.id);
   };
 
   const Row = ({ ex }: { ex: Exercise }) => (
@@ -105,21 +88,11 @@ export function AddExtraSheet({
     <Sheet
       open={open}
       onClose={onClose}
-      title="Ajouter un exercice"
-      subtitle={permanent ? `Il rejoint la séance « ${workout.title} » pour les prochaines fois aussi.` : 'Il s’ajoute à ta séance d’aujourd’hui seulement.'}
+      title="Ajouter un exercice à ma liste"
+      subtitle="Il reste dans ta liste : demain, tu le retrouveras avec les autres."
       icon={<Plus />}
     >
       <div className="space-y-5">
-        <div className="rounded-2xl border border-line px-4">
-          <Toggle
-            className="py-3"
-            label={`Garder dans « ${workout.title} »`}
-            description="Sinon, l’exercice ne vaut que pour aujourd’hui."
-            checked={permanent}
-            onChange={setPermanent}
-          />
-        </div>
-
         <Button variant="tint" className="w-full" onClick={create}>
           <Plus /> Créer mon exercice
         </Button>

@@ -23,7 +23,6 @@ import { AddExtraSheet } from './AddExtraSheet';
 import { ExerciseEditor } from './ExerciseEditor';
 import { ExerciseSheet } from './ExerciseSheet';
 import { FaceTrainingCard } from './FaceTrainingCard';
-import { GrowthCard } from './GrowthCard';
 import {
   describeExercise,
   ensureLog,
@@ -279,7 +278,7 @@ export function TodayTab({ today, onGoTo }: { today: DateKey; onGoTo: (t: SportT
               onClick={() => setAdding(true)}
               className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-tint/40 py-3 text-[14px] font-medium text-tint transition-colors hover:bg-tint/8"
             >
-              <Plus className="size-4" /> Ajouter un exercice en plus aujourd’hui
+              <Plus className="size-4" /> Ajouter un exercice à ma liste
             </button>
             {workout.notes && (
               <p className="mt-3 flex items-start gap-2 rounded-xl bg-surface-2 p-3 text-[13px] text-ink-2">
@@ -308,8 +307,6 @@ export function TodayTab({ today, onGoTo }: { today: DateKey; onGoTo: (t: SportT
           </div>
         </Card>
       )}
-
-      <GrowthCard today={today} />
 
       <FaceTrainingCard today={today} />
 

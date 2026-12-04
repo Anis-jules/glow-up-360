@@ -72,7 +72,30 @@ export function normalizeData(input: unknown): AppData {
     tenses: Array.isArray(out.english.tenses) ? out.english.tenses : [],
     quizzes: out.english.quizzes && typeof out.english.quizzes === 'object' ? out.english.quizzes : {},
   };
+  if ((raw.version ?? 1) < 8) migrateToV8(out);
   return out;
+}
+
+/**
+ * Version 8 : un exercice ajouté reste dans la liste. Les exercices ajoutés « pour aujourd'hui seulement »
+ * les jours précédents sont versés dans leur séance (sans doublon : un même exercice ajouté plusieurs jours
+ * n'apparaît qu'une fois). L'ajout automatique une semaine sur deux est arrêté ; ce qu'il a déjà ajouté reste.
+ */
+function migrateToV8(d: AppData) {
+  d.sport.growth.enabled = false;
+  const norm = (s: string) => s.trim().toLowerCase();
+  for (const date of Object.keys(d.sport.log).sort()) {
+    const entry = d.sport.log[date];
+    if (!entry?.extras?.length) continue;
+    const workout = d.sport.workouts.find((w) => w.id === entry.workoutId);
+    if (!workout) continue;
+    for (const ex of entry.extras) {
+      const existing = workout.exercises.find((e) => norm(e.name) === norm(ex.name));
+      if (existing) entry.done = [...new Set(entry.done.map((id) => (id === ex.id ? existing.id : id)))];
+      else workout.exercises.push({ ...ex, optional: false, progressive: false });
+    }
+    delete entry.extras;
+  }
 }
 
 /** Version 7 : sur l'accueil, le shot gingembre-citron (case à cocher) remplace la carte « Routine visage ». */

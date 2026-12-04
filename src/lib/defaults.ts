@@ -182,10 +182,13 @@ export function nextMonday(key: DateKey = todayKey()): DateKey {
   return monday === key ? key : addDays(monday, 7);
 }
 
-/** Exercices ajoutés une semaine sur deux, en alternant les zones (jambes, gainage, haut du corps, cardio). */
+/**
+ * Ancien ajout automatique d'un exercice une semaine sur deux : désactivé le 04/12/2026
+ * (l'utilisateur ajoute lui-même un exercice chaque jour, qui reste dans sa liste).
+ */
 export function defaultGrowth(): SportGrowth {
   return {
-    enabled: true,
+    enabled: false,
     startDate: nextMonday(),
     baseCount: 0,
     workoutId: 'w-upper',
@@ -834,8 +837,10 @@ export function defaultEnglish(): EnglishState {
  * Version 6 (24/11/2026) : onglet Anglais (mots du jour et traductions) ; accueil = mots d'anglais à la place
  * des habitudes, cartes nutrition et objectifs intellectuels masquées.
  * Version 7 (24/11/2026) : accueil = shot gingembre-citron à cocher à la place de la routine visage.
+ * Version 8 (04/12/2026) : un exercice ajouté reste dans la liste (les ajouts « pour aujourd'hui » des jours
+ * précédents y sont versés) ; fin de l'ajout automatique une semaine sur deux.
  */
-export const DATA_VERSION = 7;
+export const DATA_VERSION = 8;
 
 export function createDefaultData(): AppData {
   return {
