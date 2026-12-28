@@ -42,8 +42,13 @@ export function normalizeData(input: unknown): AppData {
     mind: { ...base.mind, ...(raw.mind ?? {}) },
     habits: { ...base.habits, ...(raw.habits ?? {}) },
     reminders: { ...base.reminders, ...(raw.reminders ?? {}) },
+    plan: { ...base.plan, ...(raw.plan ?? {}) },
     history: { ...(raw.history ?? {}) },
   };
+  out.plan.horizons = { ...base.plan.horizons, ...(raw.plan?.horizons ?? {}) };
+  if (!Array.isArray(out.plan.objectives)) out.plan.objectives = [];
+  if (!Array.isArray(out.plan.tasks)) out.plan.tasks = [];
+  if (!Array.isArray(out.plan.links)) out.plan.links = [];
   out.settings.moduleColors = { ...base.settings.moduleColors, ...(raw.settings?.moduleColors ?? {}) };
   out.settings.modulesInProgress = { ...base.settings.modulesInProgress, ...(raw.settings?.modulesInProgress ?? {}) };
   // Cartes du tableau de bord : garder l'ordre de l'utilisateur, ajouter les nouvelles.
@@ -73,7 +78,16 @@ export function normalizeData(input: unknown): AppData {
     quizzes: out.english.quizzes && typeof out.english.quizzes === 'object' ? out.english.quizzes : {},
   };
   if ((raw.version ?? 1) < 8) migrateToV8(out);
+  if ((raw.version ?? 1) < 9) migrateToV9(out);
   return out;
+}
+
+/** Version 9 : la carte « Plan » de l'accueil se place juste après « À faire aujourd'hui ». */
+function migrateToV9(d: AppData) {
+  const cards = d.settings.dashboardCards.filter((c) => c.id !== 'plan');
+  const at = cards.findIndex((c) => c.id === 'checklist');
+  cards.splice(at >= 0 ? at + 1 : 0, 0, { id: 'plan', visible: true });
+  d.settings.dashboardCards = cards;
 }
 
 /**

@@ -9,7 +9,7 @@ export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 export type ModuleKey = 'sport' | 'nutrition' | 'face' | 'mind' | 'habits';
 export type ThemeMode = 'light' | 'dark' | 'system';
-export type DashboardCardId = 'checklist' | 'english' | 'ginger' | 'agenda' | 'habits' | 'sport' | 'nutrition' | 'face' | 'mind' | 'week';
+export type DashboardCardId = 'checklist' | 'plan' | 'english' | 'ginger' | 'agenda' | 'habits' | 'sport' | 'nutrition' | 'face' | 'mind' | 'week';
 
 // ───────────────────────── Réglages
 
@@ -547,6 +547,53 @@ export interface ChecklistItem {
   link: ChecklistLink;
 }
 
+// ───────────────────────── Plan (objectifs et rétro-planning)
+
+/** Horizon d'un objectif : court terme (1 an), moyen terme (2 à 5 ans), long terme (10 à 15 ans). */
+export type PlanHorizon = 'court' | 'moyen' | 'long';
+
+export interface PlanObjective {
+  /** Identifiant stable venu du fichier du plan (« C1 »). */
+  id: ID;
+  /** Libellé court affiché sur les tâches (« C1 · H4 »). */
+  code: string;
+  horizon: PlanHorizon;
+  /** Ce qu'il faut atteindre. */
+  title: string;
+}
+
+export interface PlanTask {
+  id: ID;
+  /** Échéance. */
+  date: DateKey;
+  title: string;
+  objectiveId: ID;
+  /** « Comment faire » : peut contenir des liens au format [texte](https://…). */
+  how: string;
+  done: boolean;
+  doneAt?: DateKey;
+  /** Tâche ajoutée dans l'application : gardée lors d'un nouvel import. */
+  own?: boolean;
+  /** Tâche du fichier modifiée dans l'application : un nouvel import garde la version de l'application. */
+  edited?: boolean;
+}
+
+/**
+ * Le plan ne vit que dans le navigateur de l'appareil : rien n'est écrit dans le code,
+ * il arrive par un fichier .json importé depuis la rubrique Plan.
+ */
+export interface PlanState {
+  title: string;
+  /** Libellé de chaque horizon (« Court terme · d'ici fin 2027 »). */
+  horizons: Record<PlanHorizon, string>;
+  objectives: PlanObjective[];
+  tasks: PlanTask[];
+  /** Liens utiles (document du plan…). */
+  links: { label: string; url: string }[];
+  /** Date du dernier import (ISO). */
+  importedAt?: string;
+}
+
 // ───────────────────────── Historique
 
 export interface DaySummary {
@@ -570,6 +617,8 @@ export interface AppData {
   checklist: ChecklistItem[];
   /** Mots d'anglais notés chaque jour. */
   english: EnglishState;
+  /** Objectifs et rétro-planning, importés depuis un fichier privé. */
+  plan: PlanState;
   /** Photographie de chaque journée (sert aux statistiques). */
   history: Record<DateKey, DaySummary>;
 }

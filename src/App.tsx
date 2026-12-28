@@ -13,6 +13,7 @@ const StatsPage = lazy(() => import('./features/stats/StatsPage'));
 const SettingsPage = lazy(() => import('./features/settings/SettingsPage'));
 const RemindersPage = lazy(() => import('./features/reminders/RemindersPage'));
 const EnglishPage = lazy(() => import('./features/english/EnglishPage'));
+const PlanPage = lazy(() => import('./features/plan/PlanPage'));
 
 function PageFallback() {
   return (
@@ -37,6 +38,7 @@ export function App() {
           <Route path="esprit" element={page(<MindPage />)} />
           <Route path="anglais" element={page(<EnglishPage />)} />
           <Route path="habitudes" element={page(<HabitsPage />)} />
+          <Route path="plan" element={page(<PlanPage />)} />
           <Route path="statistiques" element={page(<StatsPage />)} />
           <Route path="parametres" element={page(<SettingsPage />)} />
           <Route path="rappels" element={page(<RemindersPage />)} />

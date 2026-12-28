@@ -17,6 +17,7 @@ import type {
   HabitsState,
   MindState,
   NutritionState,
+  PlanState,
   RemindersState,
   Settings,
   SportState,
@@ -56,6 +57,7 @@ export function defaultSettings(): Settings {
     jokersPerWeek: 1,
     dashboardCards: [
       { id: 'checklist', visible: true },
+      { id: 'plan', visible: true },
       { id: 'english', visible: true },
       { id: 'sport', visible: true },
       { id: 'ginger', visible: true },
@@ -825,6 +827,19 @@ export function defaultEnglish(): EnglishState {
   return { dailyGoal: 5, words: [], verbs: [], tenses: [], quizzes: {} };
 }
 
+// ───────────────────────── Plan
+
+/** Le plan arrive vide : son contenu est privé et s'importe depuis un fichier (rubrique Plan). */
+export function defaultPlan(): PlanState {
+  return {
+    title: '',
+    horizons: { court: 'Court terme', moyen: 'Moyen terme', long: 'Long terme' },
+    objectives: [],
+    tasks: [],
+    links: [],
+  };
+}
+
 // ───────────────────────── Ensemble
 
 /**
@@ -839,8 +854,10 @@ export function defaultEnglish(): EnglishState {
  * Version 7 (24/11/2026) : accueil = shot gingembre-citron à cocher à la place de la routine visage.
  * Version 8 (04/12/2026) : un exercice ajouté reste dans la liste (les ajouts « pour aujourd'hui » des jours
  * précédents y sont versés) ; fin de l'ajout automatique une semaine sur deux.
+ * Version 9 (28/12/2026) : rubrique Plan (objectifs, rétro-planning à cocher) et sa carte sur l'accueil, juste
+ * après « À faire aujourd'hui ». Le contenu du plan s'importe depuis un fichier, il n'est jamais dans le code.
  */
-export const DATA_VERSION = 8;
+export const DATA_VERSION = 9;
 
 export function createDefaultData(): AppData {
   return {
@@ -855,6 +872,7 @@ export function createDefaultData(): AppData {
     reminders: defaultReminders(),
     checklist: defaultChecklist(),
     english: defaultEnglish(),
+    plan: defaultPlan(),
     history: {},
   };
 }

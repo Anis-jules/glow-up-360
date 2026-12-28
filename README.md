@@ -53,6 +53,16 @@ séparées de celles de l'ordinateur.
   non ouvert pendant 7 jours, sauf si l'application est installée sur l'écran d'accueil. Exporter de temps en temps
   reste la meilleure assurance.
 
+## Rubrique Plan : objectifs et rétro-planning
+
+La rubrique Plan suit des objectifs à court, moyen et long terme : chaque tâche cochée fait avancer la barre de son
+objectif, et l'accueil montre les 3 prochaines tâches.
+
+- Le contenu du plan n'est jamais dans le code : il arrive par un fichier `.json` importé depuis la rubrique
+  (bouton « Importer le plan », puis « Mettre à jour » pour une nouvelle version).
+- Un nouvel import garde les coches, ainsi que les tâches ajoutées ou modifiées dans l'application.
+- Comme le reste des données, le plan reste dans le navigateur de l'appareil.
+
 ## Rappels et notifications : ce qui marche, et les limites
 
 - Les rappels déclenchent une alerte dans l'application et, si tu l'autorises, une notification du système.

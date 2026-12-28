@@ -11,6 +11,7 @@ import { cx } from '@/lib/utils';
  */
 export function DashCard({
   module,
+  color,
   title,
   icon,
   to,
@@ -21,6 +22,8 @@ export function DashCard({
   className,
 }: {
   module?: ModuleKey;
+  /** Couleur libre (hex) à la place de celle d'une rubrique. */
+  color?: string;
   title: string;
   icon: ReactNode;
   to?: string;
@@ -41,7 +44,7 @@ export function DashCard({
     </>
   );
   return (
-    <ModuleScope module={module} className={cx('min-w-0', className)}>
+    <ModuleScope module={module} color={color} className={cx('min-w-0', className)}>
       <Card className="h-full animate-rise" style={{ animationDelay: `${delay}ms` }}>
         {to ? (
           <button type="button" onClick={() => navigate(to)} className="group mb-3 flex w-full items-center gap-3 text-left">

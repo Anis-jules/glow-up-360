@@ -12,6 +12,7 @@ import { ConfirmHost, Sheet, Toaster } from '../ui';
 import { ThemeSync } from './ThemeSync';
 
 function navColor(item: NavItem): string {
+  if (item.color) return item.color;
   return item.module ? `var(--c-${item.module})` : 'var(--accent)';
 }
 

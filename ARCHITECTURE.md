@@ -14,6 +14,7 @@ src/
     defaults.ts              programme initial (sport, repas, routines, habitudes, rappels…)
     store.ts                 magasin unique (zustand + immer), sauvegarde automatique localStorage
     progress.ts              séance du jour, progression 30 jours, % quotidien, séries
+    plan.ts                  rubrique Plan : avancement des objectifs, échéances, lecture et fusion du fichier importé
     dates.ts                 dates locales (AAAA-MM-JJ), formats français, useToday()
     feedback.ts              toast(), removeWithUndo(), confirm()
     nav.ts                   onglets, useTab() (onglet interne dans l'adresse ?tab=)
@@ -47,3 +48,5 @@ src/
 - Les données restent sur l'appareil et le navigateur utilisés. Pour passer d'un appareil à l'autre : Paramètres → Exporter,
   puis Importer sur l'autre appareil.
 - `normalizeData()` complète une sauvegarde ancienne ou partielle avec les valeurs par défaut (import, mises à jour).
+- Le plan (`data.plan`) est vide par défaut : son contenu est privé et arrive par un fichier `.json` au format
+  `glowup-plan` (voir `readPlanFile` et `mergePlan` dans `src/lib/plan.ts`). Ne jamais l'écrire dans le code.

@@ -25,6 +25,7 @@ import { ChecklistCard } from './ChecklistCard';
 import { DashCard } from './DashCard';
 import { EnglishCard } from './EnglishCard';
 import { GingerShotCard } from './GingerShotCard';
+import { PlanCard } from './PlanCard';
 import {
   BarChart,
   Button,
@@ -72,6 +73,7 @@ import { cx, moveItem } from '@/lib/utils';
 
 const CARD_LABELS: Record<DashboardCardId, string> = {
   checklist: 'À faire aujourd’hui',
+  plan: 'Plan : prochaines tâches',
   english: 'Mots en anglais',
   ginger: 'Shot gingembre-citron',
   agenda: 'Programme du jour (rappels)',
@@ -139,6 +141,8 @@ export default function DashboardPage() {
     switch (id) {
       case 'checklist':
         return <ChecklistCard key={id} {...props} />;
+      case 'plan':
+        return <PlanCard key={id} {...props} />;
       case 'english':
         return <EnglishCard key={id} {...props} />;
       case 'ginger':

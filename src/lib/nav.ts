@@ -9,10 +9,12 @@ import {
   Salad,
   Settings,
   Sparkles,
+  Target,
   type LucideIcon,
 } from 'lucide-react';
 import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { PLAN_COLOR } from './plan';
 import type { ModuleKey } from './types';
 
 export interface NavItem {
@@ -21,9 +23,11 @@ export interface NavItem {
   short: string;
   icon: LucideIcon;
   module?: ModuleKey;
+  /** Couleur libre (hex) quand la rubrique n'a pas de couleur réglable. */
+  color?: string;
 }
 
-/** Les onglets principaux, dans l'ordre demandé (Anglais ajouté le 24/11). */
+/** Les onglets principaux, dans l'ordre demandé (Anglais ajouté le 24/11, Plan le 28/12). */
 export const NAV: NavItem[] = [
   { to: '/', label: 'Dashboard', short: 'Accueil', icon: LayoutDashboard },
   { to: '/sport', label: 'Sport', short: 'Sport', icon: Dumbbell, module: 'sport' },
@@ -32,6 +36,7 @@ export const NAV: NavItem[] = [
   { to: '/esprit', label: 'Développement intellectuel', short: 'Esprit', icon: Brain, module: 'mind' },
   { to: '/anglais', label: 'Anglais', short: 'Anglais', icon: Languages, module: 'mind' },
   { to: '/habitudes', label: 'Habitudes', short: 'Habitudes', icon: ListChecks, module: 'habits' },
+  { to: '/plan', label: 'Plan', short: 'Plan', icon: Target, color: PLAN_COLOR },
   { to: '/statistiques', label: 'Statistiques', short: 'Stats', icon: BarChart3 },
   { to: '/parametres', label: 'Paramètres', short: 'Réglages', icon: Settings },
 ];
